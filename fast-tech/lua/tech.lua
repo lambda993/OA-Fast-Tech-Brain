@@ -260,7 +260,7 @@ function tech.affordable()
     end
     local e = economy.now or economy.read()
     local window = 240
-    if me.difficulty ~= "hard" then
+    if not util.plain_income() then
         window = 300
     end
     local metal_ok = e.metal_income * window + e.metal >= tech.goal.metal or e.metal_share > 0.9

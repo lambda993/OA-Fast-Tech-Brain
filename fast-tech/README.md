@@ -8,18 +8,25 @@ learns the map with radar and expendable scouts.
 
 ## Levels
 
-Escalation sets its own income rules for computer seats: easy earns four
-times the base income, medium twice, hard once. The levels use them.
+Escalation sets its own income rules for computer seats and swaps the
+difficulty names: the engine keys the income on the difficulty number
+(`ai.income-multipliers: [4, 2, 1]`), and with `ai.difficulty-names` number
+0 (`easy` in the manifest and in `me.difficulty`) is shown as Hard, number 2
+(`hard`) as Easy. The levels follow the names the menus show, so they earn
+what the built-in player's levels of the same name earn:
 
-| Level | Difficulty | Income |
+| Level | Difficulty (manifest) | Income |
 | --- | --- | --- |
-| Easy | easy | 4× |
+| Easy | hard | 1× |
 | Medium | medium | 2× |
-| Hard | hard | 1× |
+| Hard | easy | 4× |
 
-The names and ids are those of Classic, the engine's own player (they were
-Rich, Boosted and Fair: players were confused). On Hard the guard at home
-and the factories' share of income are a little lower.
+Until 2026-11-29 the manifest had Easy on `easy` and Hard on `hard`, so
+Easy earned four times and Hard once, the opposite of the menus. The names
+and ids are those of Classic, the engine's own player (they were Rich,
+Boosted and Fair: players were confused). On Easy (plain income,
+`util.plain_income`) the guard at home and the factories' share of income
+are a little lower.
 
 ## How it plays
 
@@ -99,7 +106,7 @@ bridge into the preferred line that leads higher, and climbs that. For
 every factory it works out the highest tier its line leads to (factory →
 builder → factory …). A factory still on the way up is never reclaimed. A
 lab is started once the income would pay for it in about four minutes
-(five on the Medium and Easy levels).
+(five on the Medium and Hard levels).
 
 **The city.** The base is a grid of square blocks, as wide as the side's
 largest factory (24 cells in Escalation), with streets as wide as its
@@ -324,8 +331,8 @@ builders never builds a jammer.
 
 **Army.** Units gather in front of the base and leave in waves once their
 worth passes the tier's mark (3 000 metal to tier 1, 5 000 at tier 2,
-20 000 at tier 3, 60 000 at tier 4, 120 000 above; a fifth less below the
-hard difficulty), or half of it when no wave left for five minutes and
+20 000 at tier 3, 60 000 at tier 4, 120 000 above; a fifth less on the
+Medium and Hard levels), or half of it when no wave left for five minutes and
 eight units wait (armies of 20-30 units stood at home for the first
 fifteen minutes). Patrols, attacks and step-backs are not ordered again
 while the unit is still on the same one. Waves go for the nearest remembered enemy
@@ -920,7 +927,7 @@ oa-tool brain check fast-tech --game-dir /path/to/totala \
   --mod "/path/to/Open Annihilation/Mods/escalation"
 open-annihilation --headless-check --game-dir /path/to/totala \
   --mod-dir "/path/to/Open Annihilation/Mods/escalation" \
-  --brain-match ./fast-tech,builtin --brain-levels easy,hard \
+  --brain-match ./fast-tech,builtin --brain-levels hard,hard \
   --brain-map "Painted Desert" --seed 4242 --match-ticks 54000
 ```
 

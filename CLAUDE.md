@@ -68,7 +68,7 @@ Only two seats; the brain plays seat 1 (Arm) or, listed second, seat 2
 S=/tmp/ft-run; rm -rf $S; mkdir -p $S
 $OA/open-annihilation --skip-intro --mute --headless-check --game-dir "$TA" --mod-dir "$ESC" \
   --data-dir $S/data --log-dir $S/log \
-  --brain-match /usr/prg/OABrains/fast-tech/fast-tech,builtin --brain-levels easy,hard \
+  --brain-match /usr/prg/OABrains/fast-tech/fast-tech,builtin --brain-levels hard,hard \
   --brain-map "Painted Desert" --seed 4242 --match-ticks 54000
 grep -h 'brain match' $S/log/*
 ```
@@ -82,10 +82,20 @@ grep -h 'brain match' $S/log/*
   (map pack, far deposits), `Coremageddon`, `Core Prime Industrial Area`
   (metal map, surface metal 255, no deposits), `Luschaven` (65 % water),
   `Crater Islands` (islands, enemy not reachable on land).
-- Levels: `easy` (difficulty easy, 4x income), `medium` (2x), `hard`
-  (1x) — Escalation's `ai.income-multipliers` are 4/2/1. They were named
-  `rich`, `boosted`, `fair` until 2026-11-08 (the notes below use the old
-  names: rich = easy, fair = hard); the user renamed them as in Classic.
+- Levels (fixed 2026-11-29): Escalation has `ai.income-multipliers`
+  [4, 2, 1] keyed on the difficulty **number** and `ai.difficulty-names`
+  swapping the names (number 0 shown as Hard, 2 as Easy). Manifest values
+  and `me.difficulty` are the number (`easy` = 0 = 4x). So the levels are
+  Easy -> `difficulty: hard` (1x), Medium -> `medium` (2x), Hard ->
+  `difficulty: easy` (4x), as the built-in player's menu levels.
+  `util.plain_income()` (= `me.difficulty == "hard"`) marks the 1x level.
+  Before the fix Easy earned 4x and Hard 1x (the user noticed). In
+  `--brain-levels` a brain takes a level id, the built-in a number word
+  (`hard` = 1x, shown as Easy in the menus). The usual test (brain 4x vs
+  built-in 1x) is `--brain-levels hard,hard`; all test notes below from
+  before 2026-11-29 that say "easy vs built-in hard" (or "rich vs fair")
+  mean that same setup. Measured at tick 1 805 on Painted Desert: Easy
+  +3.0 metal +60 energy, Medium +6.0/+120, Hard +12.1/+240.
 - A probe brain (a folder with `oabrain.yaml` + `brain.lua` that `print`s
   what it reads in `onTick`) is the quickest way to check an API field or a
   build list; put it in a scratch folder (extra files in a brain folder make
@@ -384,6 +394,9 @@ error is logged once and the seat keeps playing).
 36. User's Caldera's Rim game (2026-11-08, the user with 4 Fast Tech
     seats): the bots did not give half their army to defend the player.
     See state below.
+
+37. Levels looked swapped (user, 2026-11-29: Easy got the boost, Hard
+    not): true, fixed in the manifest (see the levels note above).
 
 ## State and open points
 

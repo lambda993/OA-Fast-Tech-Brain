@@ -1497,7 +1497,7 @@ local function try_more_factories(unit, entry)
         local level = catalog.factory_tier(kind)
         count[level] = (count[level] or 0) + 1
     end
-    local limit = me.difficulty == "hard" and 3 or 4
+    local limit = util.plain_income() and 3 or 4
     local total_limit = limit * 3
     if excess then
         limit = limit + excess_factories

@@ -2426,8 +2426,8 @@ function army.step()
         end
     end
     local mark = wave_worth[math.min(5, world.tier)]
-    -- Hard levels wait less; a single experimental may go with an escort.
-    if me.difficulty ~= "hard" then
+    -- Richer levels wait less; a single experimental may go with an escort.
+    if not util.plain_income() then
         mark = mark * 0.8
     end
     -- An army idle at home for five minutes leaves with half the mark.

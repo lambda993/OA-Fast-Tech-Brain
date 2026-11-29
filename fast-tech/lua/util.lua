@@ -6,6 +6,15 @@
 
 local util = {}
 
+-- True on the level with the plain income (1x). The engine keys income on
+-- the difficulty number: Escalation's income rules are [4, 2, 1] and its
+-- difficulty names are swapped, so number 2 (`me.difficulty == "hard"`,
+-- shown as Easy in the menus) earns once and number 0 ("easy", shown as
+-- Hard) four times. The brain's Easy level is number 2.
+function util.plain_income()
+    return me.difficulty == "hard"
+end
+
 -- A Lua number from a number, an f32 or a fixed value. Anything else is 0.
 function util.num(value)
     local kind = type(value)
